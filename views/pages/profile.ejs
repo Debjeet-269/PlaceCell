@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Your Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="/css/profile.css" />
+  </head>
+  <body class="bg-black">
+    <div class="container mx-auto px-4 py-8 max-w-6xl">
+      <br /><br />
+      <header class="header">
+        <div class="container">
+          <div class="nav-wrapper">
+            <div class="logo">
+              <a href="/" style="text-decoration: none; color: inherit">
+                <h1><span class="logo-accent">Place</span>Cell</h1>
+              </a>
+            </div>
+      
+            <nav class="nav-desktop">
+              <a href="/" class="nav-link">Home</a>
+              <a href="/training" class="nav-link">Training</a>
+              <a href="/placement" class="nav-link">Placement</a>
+              <a href="/statistics" class="nav-link">Statistics</a>
+              <a href="/hirewithus" class="nav-link">Hire with Us</a>
+            </nav>
+      
+            <% if (student) { %>
+              <a href="/profile" class="user-greet-link">
+                👋 <%= student.name %>
+              </a>
+              <a href="/logout">
+                <button class="login-btn">Logout</button>
+              </a>
+            <% } else { %>
+              <a href="/login/student">
+                <button class="login-btn">
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                  Login
+                </button>
+              </a>
+            <% } %>
+      
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+          </div>
+        </div>
+      </header>
+  
+
+      <div class="flex flex-col lg:flex-row gap-6 bg-black">
+        <!-- Sidebar (Optional: Keep for structure or remove) -->
+        <div class="w-full lg:w-1/4">
+          <div class="profile-card bg-white rounded-xl p-6 mb-6">
+            <div class="flex flex-col items-center">
+              <img
+                src="https://placehold.co/150x150"
+                alt="Profile Picture"
+                class="rounded-full w-24 h-24 object-cover border-4 border-white shadow-md"
+              />
+              <h3 class="text-xl font-semibold text-gray-800 mt-2"><%= student.name %></h3>
+              <p class="text-gray-500 text-sm">Computer Science Student</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="w-full lg:w-3/4">
+          <div class="profile-card bg-white rounded-xl p-6">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">Personal Information</h2>
+            <form>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label class="block text-black mb-2 font-medium">Full Name</label>
+                  <input
+                    type="text"
+                    value="<%= student.name %>"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg text-black"
+                  />
+                </div>
+                <div>
+                  <label class="block text-black mb-2 font-medium">Email</label>
+                  <input
+                    type="email"
+                    value="<%= student.email %>"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg text-black"
+                  />
+                </div>
+                <div>
+                  <label class="block text-black mb-2 font-medium">Phone Number</label>
+                  <input
+                    type="tel"
+                    value="<%= student.phone %>"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg text-black"
+                  />
+                </div>
+                <div>
+                  <label class="block text-black mb-2 font-medium">Regd No</label>
+                  <input
+                    type="text"
+                    value="<%= student.regd_no %>"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg text-black"
+                  />
+                </div>
+                <div>
+                  <label class="block text-black mb-2 font-medium">Semester</label>
+                  <input
+                    type="text"
+                    value="<%= student.semester %>"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg text-black"
+                  />
+                </div>
+              </div>
+            
+              <div class="mt-8 flex justify-end">
+                <button
+                  type="button"
+                  class="px-6 py-2 bg-gray-200 text-gray-700 rounded-lg mr-4 hover:bg-gray-300 transition"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  class="px-6 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition"
+                >
+                  Save Changes
+                </button>
+              </div>
+            </form>
+            
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Optional JS -->
+    <script src="/js/profile.js"></script>
+  </body>
+</html>

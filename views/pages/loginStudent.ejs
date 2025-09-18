@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PlaceCell</title>
+    <link rel="stylesheet" href="/css/loginStudent.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <script type="module">
+      // Import the functions you need from the SDKs you need
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/11.9.1/firebase-app.js";
+      // TODO: Add SDKs for Firebase products that you want to use
+      // https://firebase.google.com/docs/web/setup#available-libraries
+
+      // Your web app's Firebase configuration
+      const firebaseConfig = {
+        apiKey: "AIzaSyByPDk4ub237D56EpTtLLjTMVSROiw0I1k",
+        authDomain: "placecell-auth.firebaseapp.com",
+        projectId: "placecell-auth",
+        storageBucket: "placecell-auth.firebasestorage.app",
+        messagingSenderId: "391052869705",
+        appId: "1:391052869705:web:5c9702147d02d1d2a0bf98",
+      };
+
+      // Initialize Firebase
+      const app = initializeApp(firebaseConfig);
+    </script>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="container">
+        <div class="nav-wrapper">
+          <div class="logo">
+            <a href="/" style="text-decoration: none; color: inherit">
+              <h1><span class="logo-accent">Place</span>Cell</h1>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+    <br /><br />
+    <!-- Register Form -->
+    <div class="register-container">
+      <div class="logo">Place<span>Cell</span></div>
+      <div class="form-container">
+        <div class="form-card">
+          <div class="form-header">
+            <h2>Hi Learner,</h2>
+            <a href="/signup/student">REGISTER</a>
+          </div>
+          <p>Welcome on Your Placement Journey</p>
+          <!-- Flash Messages -->
+
+          <form id="registerForm" action="/login/student" method="POST">
+            <label>Email*</label>
+            <input
+              type="email"
+              name="email"
+              placeholder="Enter your Email"
+              required
+            />
+
+            <label>Password*</label>
+            <input
+              type="password"
+              name="password"
+              placeholder="Enter your Password"
+              required
+            />
+
+            <a href="/forgot-password" class="forgot-password"
+              >Forgot Password?</a
+            >
+            <div class="login-section">
+              <button class="login-btn">LOGIN</button>
+              <p>
+                New to PlaceCell?
+                <a href="/signup/college" class="register-link"
+                  >Register Here</a
+                >
+              </p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3 class="footer-logo">
+              Place<span class="logo-accent">Cell</span>
+            </h3>
+            <p class="footer-description">
+              Where preparation meets opportunity - driving student success with
+              real-world connections.
+            </p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+          </div>
+
+          <div class="footer-section">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">Our Programs</a></li>
+              <li><a href="#">Success Stories</a></li>
+              <li><a href="#">Blog</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-section">
+            <h4>Services</h4>
+            <ul>
+              <li><a href="#">Career Training</a></li>
+              <li><a href="#">Job Placement</a></li>
+              <li><a href="#">Interview Prep</a></li>
+              <li><a href="#">Resume Building</a></li>
+              <li><a href="#">Corporate Hiring</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-section">
+            <h4>Contact Us</h4>
+            <ul>
+              <li><i class="fas fa-phone-alt"></i> +1 (555) 123-4567</li>
+              <li><i class="fas fa-envelope"></i> info@placecell.com</li>
+              <li>
+                <i class="fas fa-map-marker-alt"></i> 123 Career Street<br />Silicon
+                Valley, CA 94043
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <hr />
+
+        <div class="footer-bottom">
+          <p>© 2024 PlaceCell. All rights reserved.</p>
+          <div class="footer-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Cookie Policy</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/js/script.js"></script>
+  </body>
+</html>
